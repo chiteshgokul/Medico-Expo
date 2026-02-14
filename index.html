@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDICO EXPO - Your Medical Admission Guide</title>
+    <style>
+        /* Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+        /* Variables */
+        :root {
+            --primary: #FF4081;
+            --primary-light: #FF80AB;
+            --dark: #121212;
+            --light: #ffffff;
+            --gray: #f4f4f4;
+            --text-main: #333333;
+            --text-light: #666666;
+            --card-bg: #ffffff;
+            --border-color: #eeeeee;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 20px;
+            --transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            --light: #121212;
+            --gray: #1e1e1e;
+            --text-main: #ffffff;
+            --text-light: #cccccc;
+            --card-bg: #252525;
+            --border-color: #333333;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Typography & Utilities */
+        .section-label {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--text-main);
+            text-align: center;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        .subtitle {
+            color: var(--text-light);
+        }
+
+        /* Header */
+        header {
+            background: var(--light);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            min-height: 85vh;
+            background: linear-gradient(135deg, var(--light) 60%, rgba(255, 64, 129, 0.05) 100%);
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .hero-location {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .hero-location i {
+            color: var(--primary);
+        }
+
+        .hero-badges {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 64, 129, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .hero-overlay {
+            width: 100%;
+            height: 500px;
+            background-color: #e0e0e0;
+            background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay-gradient {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .organizer-card {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+        }
+
+        .organizer-card strong {
+            color: #FF4081;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .organizer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .organizer-logo i {
+            color: #FF4081;
+            font-size: 1.2rem;
+        }
+
+        .organizer-logo span {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+
+        .about .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 400px;
+            background: #ffeef8;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .feature-pill {
+            background: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-pill i {
+            color: var(--primary);
+        }
+
+        .feature-pill h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        /* Services */
+        .services {
+            background: var(--gray);
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 64, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Packages */
+        .packages {
+            background: var(--light);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .guidance-grid {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card.featured {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .package-card.featured p,
+        .package-card.featured h4,
+        .package-card.featured .sub,
+        .package-card.featured .package-list li {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .package-card h4 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .package-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .package-list li {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-list li i {
+            color: var(--primary);
+        }
+
+        .package-card.featured .package-list li i {
+            color: white;
+        }
+
+        .comparison-note {
+            text-align: center;
+            margin-top: 40px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Countries */
+        .countries-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .country-item {
+            background: var(--card-bg);
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .country-item:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Why Klick Edu */
+        .why-us-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .why-item {
+            text-align: center;
+            max-width: 250px;
+        }
+
+        .why-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .why-item h4 {
+            margin-bottom: 10px;
+        }
+
+        .why-item p {
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials */
+        .quote-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+
+        .testimonial {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        /* Registration Form */
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--gray);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            background: white;
+            color: #333;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.1);
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        .form-note {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: #121212;
+            color: white;
+            padding: 60px 0;
+        }
+
+        .footer-brand .logo {
+            color: white;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary);
+        }
+
+        .address-item div p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            .hero .container,
+            .about .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .pill-container {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .header-actions .btn-primary {
+                display: none;
+            }
+
+            .why-us-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-paper-plane" style="color: #FF4081;"></i>
+                <span>MEDICO EXPO</span>
+            </div>
+
+            <nav class="nav-links">
+                <li><a href="#" style="color: #FF4081;">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#opportunities">Works</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#register">Contact</a></li>
+            </nav>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#register" class="btn-primary">Get Started!</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-subtitle">Your Trusted Guide to Medical Admissions</span>
+                <h1>MEDICO EXPO <br><span class="highlight">2026</span></h1>
+                <p>Meet 15+ country delegates, Indian government & private medical education experts all under one roof.
+                </p>
+                <p class="hero-location">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Coimbatore | Chennai | Trichy | Madurai | Salem
+                </p>
+
+                <div class="hero-badges">
+                    <span class="badge">15+ Countries Participating</span>
+                    <span class="badge">Govt & Private Representatives</span>
+                </div>
+
+                <a href="#register" class="btn-primary">Register Now</a>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <div class="placeholder hero-overlay">
+                    <div class="overlay-gradient"></div>
+                    <div class="organizer-card">
+                        <strong>Organized in association with</strong>
+                        <div class="organizer-logo">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>MEDICO EXPO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-header">
+            <span class="section-label">About The Event</span>
+        </div>
+        <div class="container">
+            <div class="about-image">
+                <div class="placeholder image-container">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                        alt="Students">
+                </div>
+            </div>
+            <div class="about-text">
+                <h2>What is the <span class="highlight">Medico Expo?</span></h2>
+                <p>Medico Expo is a medical education exhibition for NEET aspirants and parents, designed to provide
+                    clear,
+                    honest, and complete guidance for MBBS & BSc Nursing admissions in India and abroad.</p>
+                <p>Organized in association with <strong>Klick Edu</strong>, a trusted education guidance platform.</p>
+
+                <h4>Who Should Attend?</h4>
+                <div class="pill-container">
+                    <div class="feature-pill">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <div>
+                            <h4>NEET Aspirants</h4>
+                        </div>
+                    </div>
+                    <div class="feature-pill">
+                        <i class="fa-solid fa-user-nurse"></i>
+                        <div>
+                            <h4>Nursing Students</h4>
+                        </div>
+                    </div>
+                    <div class="feature-pill">
+                        <i class="fa-solid fa-users"></i>
+                        <div>
+                            <h4>Parents</h4>
+                        </div>
+                    </div>
+                    <div class="feature-pill">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <div>
+                            <h4>Loan Seekers</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-label">Benefits</span>
+            <h2 class="section-title">What You’ll Get</h2>
+            <p class="subtitle">Comprehensive guidance for your medical career</p>
+        </div>
+        <div class="container">
+            <div class="packages-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3>One-on-one counseling</h3>
+                    <p>Personalized guidance tailored to your academic profile and aspirations.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3>NEET Expectation</h3>
+                    <p>Realistic analysis of your NEET score possibilities and eligible colleges.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3>Fees Comparison</h3>
+                    <p>Compare costs across Govt, Private, and Abroad universities clearly.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h3>Loan Assistance</h3>
+                    <p>Expert support for education loans to fund your medical dreams.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3>Direct Interaction</h3>
+                    <p>Meet official delegates from universities and colleges directly.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3>Transparent Guidance</h3>
+                    <p>Pressure-free, honest advice to help you make the best decision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="packages" id="opportunities">
+        <div class="section-header">
+            <span class="section-label">Opportunities</span>
+            <h2 class="section-title">Course Guidance</h2>
+        </div>
+        <div class="container">
+            <div class="packages-grid guidance-grid">
+                <div class="package-card featured">
+                    <h4>MBBS Options</h4>
+                    <span class="sub">Complete Admission Support</span>
+
+                    <ul class="package-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Indian Medical Colleges</li>
+                        <li><i class="fa-solid fa-circle-check"></i> MBBS Abroad (NMC-approved)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Education Loan Support (India & Abroad)</li>
+                    </ul>
+                </div>
+
+                <div class="package-card">
+                    <h4>BSc Nursing</h4>
+                    <span class="sub">Course & Admission Guidance</span>
+
+                    <ul class="package-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Indian Nursing Colleges (Govt & Private)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> BSc Nursing Abroad (Recognized)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Education Loan Assistance</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="comparison-note">
+                <p>Compare fees, eligibility, duration, and costs clearly in one place.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about bg-light">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Global Opportunities</span>
+                <h2 class="section-title">Countries You Can <span class="highlight">Explore (15+)</span></h2>
+            </div>
+
+            <div class="countries-grid">
+                <div class="country-item">Georgia</div>
+                <div class="country-item">Tajikistan</div>
+                <div class="country-item">Uzbekistan</div>
+                <div class="country-item">Kazakhstan</div>
+                <div class="country-item">Bulgaria</div>
+                <div class="country-item">Nepal</div>
+                <div class="country-item">Armenia</div>
+                <div class="country-item">Kyrgyzstan</div>
+                <div class="country-item">Hungary</div>
+                <div class="country-item">Romania</div>
+                <div class="country-item">Egypt</div>
+                <div class="country-item">Poland</div>
+                <div class="country-item">Azerbaijan</div>
+                <div class="country-item">& More</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services bg-gray">
+        <div class="container text-center">
+            <h2 class="section-title">Why Medico Expo?</h2>
+            <div class="why-us-grid">
+                <div class="why-item">
+                    <i class="fa-solid fa-handshake-simple"></i>
+                    <h4>Official Partnerships</h4>
+                    <p>Direct tie-ups with universities & colleges.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <h4>Personalized Counseling</h4>
+                    <p>Tailored for both students & parents.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <h4>Complete Guidance</h4>
+                    <p>Admission, Visa, and Financial support.</p>
+                </div>
+                <div class="why-item">
+                    <i class="fa-solid fa-heart"></i>
+                    <h4>Trusted</h4>
+                    <p>Trusted by students across India.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="feedback">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Feedback</span>
+                <h2 class="section-title">What Students & Parents Say</h2>
+            </div>
+            <div class="packages-grid feedback-grid">
+                <div class="package-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="testimonial">“Fees comparison and loan guidance were explained very clearly.”</p>
+                    <strong>— Parent, Chennai</strong>
+                </div>
+                <div class="package-card">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p class="testimonial">“Meeting country delegates gave me confidence about MBBS abroad.”</p>
+                    <strong>— NEET Aspirant, CBE</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section bg-white" id="register">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Register for <span class="highlight">Medico Expo</span></h2>
+                <p>Join us to shape your medical future. Register now!</p>
+            </div>
+
+            <div class="form-wrapper">
+                <form>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Enter your full name" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" placeholder="Enter your mobile number" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>City</label>
+                        <select class="form-control">
+                            <option>Select City</option>
+                            <option>Coimbatore</option>
+                            <option>Chennai</option>
+                            <option>Trichy</option>
+                            <option>Madurai</option>
+                            <option>Salem</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>NEET Status</label>
+                        <select class="form-control">
+                            <option>Select Status</option>
+                            <option>Appearing</option>
+                            <option>Appeared</option>
+                            <option>Planning</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>College Preference</label>
+                        <select class="form-control">
+                            <option>Select Preference</option>
+                            <option>Government</option>
+                            <option>Private</option>
+                            <option>Abroad</option>
+                            <option>Not Sure</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Education Loan Requirement</label>
+                        <select class="form-control">
+                            <option>Select Value</option>
+                            <option>Yes</option>
+                            <option>No</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block">Submit Registration</button>
+                    <p class="form-note">Our team will contact you with event details and guidance.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo white-logo">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>MEDICO EXPO</span>
+                </div>
+                <p>Student empowering platform</p>
+                <p>Custom-made education solutions for the New Generation</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#register">Contact</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div class="floating-utils">
+        <a href="#" class="scroll-top"><i class="fa-solid fa-arrow-up"></i></a>
+        <a href="#" class="whatsapp-btn"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Theme Toggle
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const body = document.body;
+            const icon = themeToggleBtn.querySelector('i');
+
+            // Check for saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                body.classList.add('dark-mode');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+
+                if (body.classList.contains('dark-mode')) {
+                    localStorage.setItem('theme', 'dark');
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+
+            // FAQ Accordion
+            const faqButtons = document.querySelectorAll('.faq-button');
+
+            faqButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Toggle active class on the button
+                    button.classList.toggle('active');
+
+                    // Get the content div
+                    const content = button.nextElementSibling;
+
+                    // Toggle max-height for smooth transition
+                    if (button.classList.contains('active')) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                    } else {
+                        content.style.maxHeight = 0;
+                    }
+                });
+            });
+
+            // Scroll to Top
+            const scrollTopBtn = document.querySelector('.scroll-top');
+            if (scrollTopBtn) {
+                scrollTopBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
